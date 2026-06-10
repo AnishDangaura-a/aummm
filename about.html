@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Aurum Grand</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&family=Great+Vibes&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+:root {
+  --bg: #f6f1e9;
+  --surface: #fff;
+  --text: #18110b;
+  --muted: #7d7263;
+  --primary: #c9a84c;
+  --primary-dark: #a38232;
+  --accent: #2b4a3e;
+  --border: rgba(27, 19, 11, 0.08);
+  --shadow: 0 18px 45px rgba(0, 0, 0, 0.08);
+  --radius: 18px;
+  --font-sans: "Montserrat", sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-script: "Great Vibes", cursive;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  min-height: 100vh;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  background: var(--primary);
+  color: #fff;
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  z-index: 1000;
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+.page {
+  padding-top: 100px;
+}
+.container {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+  z-index: 999;
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+}
+.logo {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  color: var(--primary);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.logo small {
+  display: block;
+  font-size: 0.55rem;
+  letter-spacing: 0.3em;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  text-transform: none;
+  margin-top: 0.35rem;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.nav-link {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.2s;
+  cursor: pointer;
+}
+.nav-link:hover,
+.nav-link.active {
+  color: var(--text);
+}
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.nav-btn {
+  background: var(--primary);
+  color: var(--surface);
+  border: none;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+}
+.nav-btn:hover {
+  transform: translateY(-1px);
+  background: var(--primary-dark);
+}
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--border);
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+.menu-toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--text);
+  position: relative;
+}
+.menu-toggle span::before,
+.menu-toggle span::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: var(--text);
+  left: 0;
+}
+.menu-toggle span::before {
+  top: -7px;
+}
+.menu-toggle span::after {
+  top: 7px;
+}
+
+.mobile-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.08);
+  z-index: 998;
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+.mobile-menu.open {
+  display: block;
+}
+.mobile-menu-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: none;
+  background: none;
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 1rem;
+}
+.mobile-menu-links {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.mobile-menu-link {
+  display: block;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text);
+  padding: 0.95rem 0;
+  border-bottom: 1px solid rgba(27, 19, 11, 0.08);
+}
+.mobile-menu-link:hover {
+  color: var(--primary);
+}
+.mobile-menu-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.mobile-menu-actions .nav-btn {
+  width: 100%;
+}
+
+.hero {
+  min-height: calc(60vh - 100px);
+  display: grid;
+  place-items: center;
+  padding: 5rem 0;
+  background: url("https://images.unsplash.com/photo-1501117716987-c8e14ad0e6b3?w=1600&q=80&fit=crop") center/cover no-repeat;
+  color: #fff;
+  position: relative;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 8, 4, 0.35),
+    rgba(10, 8, 4, 0.8)
+  );
+}
+.hero-content {
+  position: relative;
+  max-width: 760px;
+  text-align: center;
+  z-index: 2;
+}
+.hero-tag {
+  font-family: var(--font-script);
+  font-size: 2.5rem;
+  color: var(--primary);
+  margin-bottom: 0.8rem;
+}
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.8rem, 5vw, 4.8rem);
+  font-weight: 300;
+  margin-bottom: 1rem;
+  line-height: 1.1;
+}
+.hero-text {
+  max-width: 660px;
+  margin: 0 auto 2rem;
+  color: rgba(255, 255, 255, 0.87);
+}
+
+.section {
+  padding: 5rem 0;
+}
+.section:nth-of-type(odd) {
+  background: rgba(255, 255, 255, 0.95);
+}
+.section-title {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+.section-tag {
+  display: block;
+  font-family: var(--font-script);
+  color: var(--primary);
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+.section-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 300;
+  margin-bottom: 1rem;
+}
+.section-copy {
+  max-width: 720px;
+  margin: 0 auto;
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  gap: 1.5rem;
+}
+.cards-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.12);
+}
+.card-body {
+  padding: 2.5rem;
+}
+.card-title {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+.card-text {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.feature-card {
+  background: var(--surface);
+  padding: 2.5rem 2rem;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+}
+.feature-icon {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 1.25rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--primary);
+  background: rgba(201, 168, 76, 0.12);
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+.feature-title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+.feature-copy {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.footer {
+  background: var(--surface);
+  padding: 4rem 0 2rem;
+  border-top: 1px solid var(--border);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 3rem;
+}
+.footer h4 {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  margin-bottom: 1.25rem;
+  letter-spacing: 0.05em;
+}
+.footer p,
+.footer a {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.footer-links a:hover {
+  color: var(--primary);
+}
+.footer-bottom {
+  margin-top: 3rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 8, 5, 0.65);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  z-index: 10000;
+}
+.modal-backdrop.open {
+  display: flex;
+}
+.modal-card {
+  background: var(--surface);
+  border-radius: 26px;
+  max-width: 520px;
+  width: 100%;
+  padding: 2.5rem;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+.modal-close {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 1.75rem;
+  cursor: pointer;
+  line-height: 1;
+}
+.modal-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+}
+.modal-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+.modal-row label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  font-weight: 600;
+}
+.modal-row input,
+.modal-row select {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1rem;
+  background: #faf6f0;
+  outline: none;
+}
+
+.form-submit {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem 1.5rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+.form-submit:hover {
+  background: var(--primary-dark);
+}
+
+/* Toast styling fixes */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: var(--text);
+  color: #fff;
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  transform: translateY(10px);
+  z-index: 10001;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.toast.visible {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: translateY(0);
+}
+
+@media (max-width: 980px) {
+  .nav-inner {
+    flex-wrap: wrap;
+  }
+  .nav-links {
+    display: none;
+  }
+  .menu-toggle {
+    display: flex;
+  }
+  .hero {
+    padding: 6rem 0;
+  }
+  .feature-grid,
+  .cards-2,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .hero {
+    min-height: calc(50vh - 100px);
+  }
+  .hero-title {
+    font-size: 2.4rem;
+  }
+}</style>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <nav>
+      <div class="container nav-inner">
+        <a class="logo" href="index.html">Aurum<small>Grand</small></a>
+        <div class="nav-links" id="desktopNav">
+          <a class="nav-link" data-page="home" href="index.html">Home</a>
+          <a class="nav-link" data-page="about" href="about.html">About</a>
+          <a class="nav-link" data-page="rooms" href="rooms.html">Rooms</a>
+          <a class="nav-link" data-page="amenities" href="amenities.html">Amenities</a>
+          <a class="nav-link" data-page="dining" href="dining.html">Dining</a>
+          <a class="nav-link" data-page="offers" href="offers.html">Offers</a>
+          <a class="nav-link" data-page="gallery" href="gallery.html">Gallery</a>
+          <a class="nav-link" data-page="weddings" href="weddings.html">Weddings</a>
+          <a class="nav-link" data-page="contact" href="contact.html">Contact</a>
+        </div>
+        <div class="nav-actions">
+          <button class="nav-btn" id="bookingOpen">Book Now</button>
+          <button class="menu-toggle" id="mobileToggle" aria-label="Open menu">
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main id="main-content" class="page">
+      <section class="hero">
+        <div class="container hero-content">
+          <div class="hero-tag">Our Story</div>
+          <h1 class="hero-title">A Legacy of Thoughtful Hospitality</h1>
+          <p class="hero-text">
+            Aurum Grand was created to blend timeless elegance with modern
+            comforts, inviting every guest to feel seen, supported, and
+            inspired.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-title">
+            <span class="section-tag">About Us</span>
+            <h2 class="section-heading">A Place for Quiet Luxury</h2>
+            <p class="section-copy">
+              At Aurum Grand, every detail is designed to help guests slow down,
+              experience beauty, and enjoy intuitive service in a warm
+              atmosphere.
+            </p>
+          </div>
+          <div class="grid cards-2">
+            <article class="card">
+              <div class="card-body">
+                <h3 class="card-title">Our Philosophy</h3>
+                <p class="card-text">
+                  We believe luxury is calmness, personalization, and
+                  authenticity. Our team creates meaningful moments through spa
+                  rituals, culinary experiences, and locally inspired design.
+                </p>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-body">
+                <h3 class="card-title">Sustainability</h3>
+                <p class="card-text">
+                  From locally sourced ingredients to energy-efficient systems,
+                  we honor the environment while delivering memorable stays.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class

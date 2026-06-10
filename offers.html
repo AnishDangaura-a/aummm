@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Offers | Aurum Grand</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&family=Great+Vibes&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f6f1e9;
+        --surface: #fff;
+        --text: #18110b;
+        --muted: #7d7263;
+        --primary: #c9a84c;
+        --primary-dark: #a38232;
+        --accent: #2b4a3e;
+        --border: rgba(27, 19, 11, 0.08);
+        --shadow: 0 18px 45px rgba(0, 0, 0, 0.08);
+        --radius: 18px;
+        --font-sans: "Montserrat", sans-serif;
+        --font-serif: "Cormorant Garamond", serif;
+        --font-script: "Great Vibes", cursive;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        font-size: 16px;
+      }
+      body {
+        font-family: var(--font-sans);
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.7;
+        min-height: 100vh;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+
+      .skip-link {
+        position: fixed;
+        top: -100px;
+        left: 1rem;
+        background: var(--primary);
+        color: #fff;
+        padding: 0.65rem 1rem;
+        border-radius: 999px;
+        z-index: 1000;
+        transition: top 0.2s;
+      }
+      .skip-link:focus {
+        top: 1rem;
+      }
+
+      .page {
+        padding-top: 100px;
+      }
+      .container {
+        width: min(1120px, 100%);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
+
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(18px);
+        border-bottom: 1px solid var(--border);
+        z-index: 999;
+      }
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1rem 1.5rem;
+      }
+      .logo {
+        font-family: var(--font-serif);
+        font-size: 1.45rem;
+        color: var(--primary);
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+      .logo small {
+        display: block;
+        font-size: 0.55rem;
+        letter-spacing: 0.3em;
+        color: var(--muted);
+        font-family: var(--font-sans);
+        text-transform: none;
+        margin-top: 0.35rem;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .nav-link {
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        transition: color 0.2s;
+        cursor: pointer;
+      }
+      .nav-link:hover,
+      .nav-link.active {
+        color: var(--text);
+      }
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+      }
+      .nav-btn {
+        background: var(--primary);
+        color: var(--surface);
+        border: none;
+        padding: 0.75rem 1.25rem;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: transform 0.2s;
+      }
+      .nav-btn:hover {
+        transform: translateY(-1px);
+      }
+      .menu-toggle {
+        display: none;
+        background: none;
+        border: 1px solid var(--border);
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+      }
+      .menu-toggle span {
+        display: block;
+        width: 20px;
+        height: 2px;
+        background: var(--text);
+        position: relative;
+      }
+      .menu-toggle span::before,
+      .menu-toggle span::after {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 2px;
+        background: var(--text);
+        left: 0;
+      }
+      .menu-toggle span::before {
+        top: -7px;
+      }
+      .menu-toggle span::after {
+        top: 7px;
+      }
+
+      .mobile-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(14px);
+        border-top: 1px solid var(--border);
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.08);
+        z-index: 998;
+        padding: 1.25rem 1.5rem 1.5rem;
+      }
+      .mobile-menu.open {
+        display: block;
+      }
+      .mobile-menu-close {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        border: none;
+        background: none;
+        color: var(--text);
+        font-size: 0.95rem;
+        font-weight: 700;
+        cursor: pointer;
+        margin-bottom: 1rem;
+      }
+      .mobile-menu-links {
+        display: grid;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+      }
+      .mobile-menu-link {
+        display: block;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--text);
+        padding: 0.95rem 0;
+        border-bottom: 1px solid rgba(27, 19, 11, 0.08);
+      }
+      .mobile-menu-link:hover {
+        color: var(--primary);
+      }
+      .mobile-menu-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      .mobile-menu-actions .nav-btn {
+        width: 100%;
+      }
+
+      .hero {
+        min-height: calc(100vh - 100px);
+        display: grid;
+        place-items: center;
+        padding: 5rem 0;
+        background: url("https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1600&q=80&fit=crop")
+          center/cover no-repeat;
+        color: #fff;
+        position: relative;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(10, 8, 4, 0.35),
+          rgba(10, 8, 4, 0.8)
+        );
+      }
+      .hero-content {
+        position: relative;
+        max-width: 760px;
+        text-align: center;
+      }
+      .hero-tag {
+        font-family: var(--font-script);
+        font-size: 2rem;
+        color: var(--primary);
+        margin-bottom: 0.8rem;
+        letter-spacing: 0.14em;
+      }
+      .hero-title {
+        font-family: var(--font-serif);
+        font-size: clamp(2.8rem, 5vw, 4.8rem);
+        font-weight: 300;
+        margin-bottom: 1rem;
+        line-height: 1.05;
+      }
+      .hero-text {
+        max-width: 660px;
+        margin: 0 auto 2rem;
+        color: rgba(255, 255, 255, 0.87);
+      }
+
+      .section {
+        padding: 5rem 0;
+      }
+      .section:nth-of-type(odd) {
+        background: rgba(255, 255, 255, 0.95);
+      }
+      .section-title {
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+      .section-tag {
+        font-family: var(--font-script);
+        color: var(--primary);
+        font-size: 1.8rem;
+        margin-bottom: 0.5rem;
+        display: block;
+      }
+      .section-heading {
+        font-family: var(--font-serif);
+        font-size: clamp(2rem, 4vw, 2.8rem);
+        font-weight: 300;
+        margin-bottom: 1rem;
+      }
+      .section-copy {
+        max-width: 720px;
+        margin: 0 auto;
+        color: var(--muted);
+      }
+
+      .grid {
+        display: grid;
+        gap: 2rem;
+      }
+      .cards-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 26px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        transition:
+          transform 0.25s,
+          box-shadow 0.25s;
+        display: flex;
+        flex-direction: column;
+      }
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 28px 60px rgba(0, 0, 0, 0.12);
+      }
+      .card-image {
+        height: 240px;
+        background-size: cover;
+        background-position: center;
+        width: 100%;
+      }
+      .card-body {
+        padding: 1.75rem;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+      }
+      .card-tag {
+        font-size: 0.7rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--primary);
+        margin-bottom: 0.8rem;
+        display: inline-block;
+      }
+      .card-title {
+        font-family: var(--font-serif);
+        font-size: 1.45rem;
+        margin-bottom: 0.8rem;
+      }
+      .card-text {
+        color: var(--muted);
+        font-size: 0.95rem;
+        line-height: 1.8;
+        margin-bottom: 1.4rem;
+        flex-grow: 1;
+      }
+      .card-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        margin-top: auto;
+      }
+      .card-price {
+        font-family: var(--font-serif);
+        font-size: 1.15rem;
+        color: var(--primary);
+        font-weight: 600;
+      }
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.5rem;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        background: var(--primary);
+        color: var(--surface);
+        font-weight: 500;
+        font-size: 0.85rem;
+        letter-spacing: 0.05em;
+        cursor: pointer;
+        transition: all 0.25s;
+      }
+      .btn-primary:hover {
+        background: var(--primary-dark);
+      }
+
+      .footer {
+        background: var(--surface);
+        padding: 4rem 0 2rem;
+        border-top: 1px solid var(--border);
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr;
+        gap: 2rem;
+      }
+      .footer h4 {
+        font-family: var(--font-serif);
+        margin-bottom: 1.25rem;
+        font-size: 1.2rem;
+        letter-spacing: 0.05em;
+      }
+      .footer p,
+      .footer a {
+        color: var(--muted);
+        font-size: 0.95rem;
+        line-height: 1.8;
+      }
+      .footer-links {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      .footer-links a:hover {
+        color: var(--primary);
+      }
+      .footer-bottom {
+        margin-top: 3rem;
+        border-top: 1px solid var(--border);
+        padding-top: 1.5rem;
+        color: var(--muted);
+        font-size: 0.85rem;
+        text-align: center;
+      }
+
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(10, 8, 5, 0.65);
+        backdrop-filter: blur(4px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+        z-index: 10000;
+      }
+      .modal-backdrop.open {
+        display: flex;
+      }
+      .modal-card {
+        background: var(--surface);
+        border-radius: 26px;
+        max-width: 520px;
+        width: 100%;
+        padding: 2.5rem;
+        box-shadow: var(--shadow);
+        position: relative;
+      }
+      .modal-close {
+        position: absolute;
+        top: 1.25rem;
+        right: 1.25rem;
+        background: none;
+        border: none;
+        color: var(--muted);
+        font-size: 1.8rem;
+        cursor: pointer;
+        line-height: 1;
+      }
+      .modal-card h3 {
+        font-family: var(--font-serif);
+        font-size: 1.8rem;
+        margin-bottom: 1.5rem;
+      }
+      .modal-row {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        margin-bottom: 1.25rem;
+      }
+      .modal-row label {
+        font-size: 0.75rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      .modal-row input,
+      .modal-row select {
+        width: 100%;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 0.85rem 1rem;
+        background: #faf6f0;
+        outline: none;
+        color: var(--text);
+      }
+      .modal-row input:focus,
+      .modal-row select:focus {
+        border-color: var(--primary);
+      }
+      .form-submit {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 1rem 1.5rem;
+        border: none;
+        border-radius: 999px;
+        background: var(--primary);
+        color: #fff;
+        cursor: pointer;
+        font-weight: 600;
+        width: 100%;
+        margin-top: 0.5rem;
+        transition: background 0.2s;
+      }
+      .form-submit:hover {
+        background: var(--primary-dark);
+      }
+
+      /* Fixed Toast Base Interface Styling */
+      .toast {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        background: var(--accent);
+        color: #fff;
+        padding: 1rem 1.75rem;
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        font-size: 0.95rem;
+        font-weight: 500;
+        z-index: 10005;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(15px);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+      }
+      .toast.visible {
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 980px) {
+        .nav-inner {
+          flex-wrap: wrap;
+        }
+        .nav-links {
+          display: none;
+        }
+        .menu-toggle {
+          display: flex;
+        }
+        .hero {
+          padding: 6rem 0;
+        }
+        .cards-3,
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 680px) {
+        .hero {
+          min-height: calc(80vh - 100px);
+        }
+        .hero-title {
+          font-size: 2.6rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <nav>
+      <div class="container nav-inner">
+        <a class="logo" href="index.html">Aurum<small>Grand</small></a>
+        <div class="nav-links" id="desktopNav">
+          <a class="nav-link" data-page="home" href="index.html">Home</a>
+          <a class="nav-link" data-page="about" href="about.html">About</a>
+          <a class="nav-link" data-page="rooms" href="rooms.html">Rooms</a>
+          <a class="nav-link" data-page="amenities" href="amenities.html">Amenities</a>
+          <a class="nav-link" data-page="dining" href="dining.html">Dining</a>
+          <a class="nav-link" data-page="offers" href="offers.html">Offers</a>
+          <a class="nav-link" data-page="gallery" href="gallery.html">Gallery</a>
+          <a class="nav-link" data-page="weddings" href="weddings.html">Weddings</a>
+          <a class="nav-link" data-page="contact" href="contact.html">Contact</a>
+        </div>
+        <div class="nav-actions">
+          <button class="nav-btn" id="bookingOpen">Book Now</button>
+          <button class="menu-toggle" id="mobileToggle" aria-label="Open menu">
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main id="main-content" class="page">
+      <section
+        class="hero"
+        style="background-image: url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1600&q=80&fit=crop');"
+      >
+        <div class="container hero-content">
+          <div class="hero-tag">Offers</div>
+          <h1 class="hero-title">Special Packages for Every Stay</h1>
+          <p class="hero-text">
+            Choose from seasonal packages, romantic escapes, and wellness
+            retreats with exclusive benefits.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-title">
+            <span class="section-tag">Current Offers</span>
+            <h2 class="section-heading">Save More on Your Next Stay</h2>
+            <p class="section-copy">
+              Enjoy flexible offers crafted for couples, families, and long
+              weekends.
+            </p>
+          </div>
+          
+          <div class="grid cards-3">
+            <article class="card">
+              <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=800&q=80&fit=crop');"></div>
+              <div class="card-body">
+                <span class="card-tag">Summer Escape</span>
+                <h3 class="card-title">30% Off 7 Nights</h3>
+                <p class="card-text">
+                  Extend your stay with breakfast, spa credit, and late
+                  checkout.
+                </p>
+                <div class="card-footer">
+                  <span class="card-price">Limited Offer</span>
+                  <button class="btn-primary" onclick="openModal()">Book Offer</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80&fit=crop');"></div>
+              <div class="card-body">
+                <span class="card-tag">Romance</span>
+                <h3 class="card-title">Couples Retreat</h3>
+                <p class="card-text">
+                  Enjoy champagne, private dinner, and a suite upgrade.
+                </p>
+                <div class="card-footer">
+                  <span class="card-price">From $520</span>
+                  <button class="btn-primary" onclick="openModal()">Enquire</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=800&q=80&fit=crop');"></div>
+              <div class="card-body">
+                <span class="card-tag">Wellness</span>
+                <h3 class="card-title">Spa Recharge</h3>
+                <p class="card-text">
+                  A spa package with treatment credit and wellness amenities.
+                </p>
+                <div class="card-footer">
+                  <span class="card-price">From $340</span>
+                  <button class="btn-primary" onclick="openModal()">Reserve</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div>
+          <h4>Aurum Grand</h4>
+          <p>
+            Luxury hotel and resort experiences designed for modern travelers
+            who value calm, comfort, and exceptional hospitality.
+          </p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="dining.html">Dining</a>
+            <a href="contact.html">Contact</a>
+          </div>
+        </div>
+        <div>
+          <h4>Follow Us</h4>
+          <div class="footer-links">
+            <a href="#">Instagram</a>
+            <a href="#">Facebook</a>
+            <a href="#">Twitter</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        &copy; 2026 Aurum Grand. All rights reserved.
+      </div>
+    </footer>
+
+    <div class="modal-backdrop" id="bookingModal">
+      <div class="modal-card">
+        <button class="modal-close" id="modalClose">&times;</button>
+        <h3>Reserve Your Stay</h3>
+        <div class="modal-row">
+          <label>Check-in</label>
+          <input type="date" />
+        </div>
+        <div class="modal-row">
+          <label>Check-out</label>
+          <input type="date" />
+        </div>
+        <div class="modal-row">
+          <label>Room type</label>
+          <select>
+            <option>Deluxe Suite</option>
+            <option>Junior Suite</option>
+            <option>Grand Suite</option>
+            <option>Penthouse</option>
+          </select>
+        </div>
+        <button
+          class="form-submit"
+          onclick="notify('Booking request sent. Our reservations team will reach out!'); closeModal();"
+        >
+          Request Booking
+        </button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+      const pageRoutes = {
+        "/": "offers",
+        "/index.html": "home",
+        "/about.html": "about",
+        "/rooms.html": "rooms",
+        "/amenities.html": "amenities",
+        "/dining.html": "dining",
+        "/offers.html": "offers",
+        "/gallery.html": "gallery",
+        "/weddings.html": "weddings",
+        "/contact.html": "contact",
+      };
+
+      function setActiveNav() {
+        const path = window.location.pathname.split("/").pop() || "offers.html";
+        const page = pageRoutes[`/${path}`] || pageRoutes["/offers.html"];
+        document.querySelectorAll(".nav-link").forEach((el) => {
+          el.classList.toggle("active", el.dataset.page === page);
+        });
+      }
+
+      function toggleMobileMenu() {
+        const menu = document.getElementById("mobileMenu");
+        if (!menu) return;
+
+        const isOpen = menu.classList.toggle("open");
+        const toggleButton = document.getElementById("mobileToggle");
+        if (toggleButton) {
+          toggleButton.setAttribute(
+            "aria-label",
+            isOpen ? "Close menu" : "Open menu",
+          );
+        }
+      }
+
+      function createMobileMenu() {
+        const desktopNav = document.getElementById("desktopNav");
+        if (!desktopNav) return;
+        if (document.getElementById("mobileMenu")) return;
+
+        const mobileMenu = document.createElement("div");
+        mobileMenu.id = "mobileMenu";
+        mobileMenu.className = "mobile-menu";
+
+        const mobileLinks = Array.from(desktopNav.querySelectorAll(".nav-link"))
+          .map(
+            (link) =>
+              `<a class="mobile-menu-link" href="${link.getAttribute("href")}" data-page="${link.dataset.page}">${link.textContent.trim()}</a>`,
+          )
+          .join("");
+
+        mobileMenu.innerHTML = `
+          <button class="mobile-menu-close" type="button" aria-label="Close menu">Menu</button>
+          <div class="mobile-menu-links">${mobileLinks}</div>
+          <div class="mobile-menu-actions">
+            <button class="nav-btn" id="bookingOpenMobile" type="button">Book Now</button>
+          </div>
+        `;
+
+        desktopNav.parentElement.appendChild(mobileMenu);
+
+        mobileMenu
+          .querySelector(".mobile-menu-close")
+          .addEventListener("click", toggleMobileMenu);
+        mobileMenu.querySelectorAll(".mobile-menu-link").forEach((link) => {
+          link.addEventListener("click", () => {
+            mobileMenu.classList.remove("open");
+            const toggleButton = document.getElementById("mobileToggle");
+            if (toggleButton) toggleButton.setAttribute("aria-label", "Open menu");
+          });
+        });
+
+        const mobileBooking = document.getElementById("bookingOpenMobile");
+        if (mobileBooking) mobileBooking.addEventListener("click", openModal);
+      }
+
+      function openModal() {
+        document.getElementById("bookingModal").classList.add("open");
+      }
+
+      function closeModal() {
+        document.getElementById("bookingModal").classList.remove("open");
+      }
+
+      function notify(message) {
+        const toast = document.getElementById("toast");
+        toast.textContent = message;
+        toast.classList.add("visible");
+        setTimeout(() => toast.classList.remove("visible"), 2800);
+      }
+
+      function init() {
+        setActiveNav();
+        createMobileMenu();
+
+        const mobileToggle = document.getElementById("mobileToggle");
+        if (mobileToggle) mobileToggle.addEventListener("click", toggleMobileMenu);
+
+        const bookingOpen = document.getElementById("bookingOpen");
+        if (bookingOpen) bookingOpen.addEventListener("click", openModal);
+
+        const modalClose = document.getElementById("modalClose");
+        if (modalClose) modalClose.addEventListener("click", closeModal);
+
+        // Click outside modal text card container to dismiss backdrop view
+        const bookingModal = document.getElementById("bookingModal");
+        if (bookingModal) {
+          bookingModal.addEventListener("click", function(e) {
+            if (e.target === bookingModal) {
+              closeModal();
+            }
+          });
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", init);
+    </script>
+  </body>
+</html>
